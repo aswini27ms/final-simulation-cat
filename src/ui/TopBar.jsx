@@ -4,10 +4,10 @@ export default function TopBar({ plan, simTime, onOpenAbout, scenarios, onPickSc
   return (
     <header className="topbar">
       <div className="brand">
-        <div className="brand-mark">CAT</div>
+        <div className="brand-mark">MH</div>
         <div>
-          <div className="brand-title">Yard Plan Simulator</div>
-          <div className="brand-sub">Phase 3 · v5.5 conflict-resolved</div>
+          <div className="brand-title">MineHaulAI</div>
+          <div className="brand-sub">Yard Plan Simulator</div>
         </div>
       </div>
 

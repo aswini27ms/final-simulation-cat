@@ -1,0 +1,1066 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "yard_094_aug_4",
+  "plan_timestamp_iso": "2026-06-14T09:36:40.925502+00:00",
+  "optimizer_version": "phase3_v5.6_zero_conflicts",
+  "yard_scene_reference": "yard_094_aug_4",
+  "truck_queue_reference": "yard_094_aug_4",
+  "planned_trucks": [
+    {
+      "truck_id": "CAT_797F_1",
+      "truck_code": "CAT_797F",
+      "queue_position": 0,
+      "dump_point": {
+        "x_m": 57.944863747392894,
+        "y_m": 76.65010524862582
+      },
+      "stop_point": {
+        "x_m": 61.99424733388092,
+        "y_m": 91.1529814764062
+      },
+      "route_waypoints": [
+        {
+          "x_m": 88.32400806698112,
+          "y_m": 185.45307749432953,
+          "waypoint_type": "entry",
+          "expected_time_s": 0
+        },
+        {
+          "x_m": 88.0580508878589,
+          "y_m": 184.50055127192627,
+          "waypoint_type": "stop",
+          "expected_time_s": 0.8158909755450322
+        },
+        {
+          "x_m": 86.19635063400332,
+          "y_m": 177.83286771510342,
+          "waypoint_type": "stop",
+          "expected_time_s": 1.6317819510900644
+        },
+        {
+          "x_m": 84.33465038014776,
+          "y_m": 171.16518415828054,
+          "waypoint_type": "stop",
+          "expected_time_s": 2.4476729266350965
+        },
+        {
+          "x_m": 82.20699294716997,
+          "y_m": 163.54497437905442,
+          "waypoint_type": "stop",
+          "expected_time_s": 3.263563902180129
+        },
+        {
+          "x_m": 80.34529269331439,
+          "y_m": 156.87729082223154,
+          "waypoint_type": "stop",
+          "expected_time_s": 4.07945487772516
+        },
+        {
+          "x_m": 78.2176352603366,
+          "y_m": 149.25708104300543,
+          "waypoint_type": "stop",
+          "expected_time_s": 4.895345853270193
+        },
+        {
+          "x_m": 76.35593500648103,
+          "y_m": 142.58939748618255,
+          "waypoint_type": "stop",
+          "expected_time_s": 5.711236828815225
+        },
+        {
+          "x_m": 74.22827757350323,
+          "y_m": 134.96918770695643,
+          "waypoint_type": "stop",
+          "expected_time_s": 6.527127804360258
+        },
+        {
+          "x_m": 72.36657731964766,
+          "y_m": 128.30150415013355,
+          "waypoint_type": "stop",
+          "expected_time_s": 7.3430187799052895
+        },
+        {
+          "x_m": 70.23891988666986,
+          "y_m": 120.68129437090744,
+          "waypoint_type": "stop",
+          "expected_time_s": 8.15890975545032
+        },
+        {
+          "x_m": 68.3772196328143,
+          "y_m": 114.01361081408457,
+          "waypoint_type": "stop",
+          "expected_time_s": 8.974800730995353
+        },
+        {
+          "x_m": 66.2495621998365,
+          "y_m": 106.39340103485844,
+          "waypoint_type": "stop",
+          "expected_time_s": 9.790691706540386
+        },
+        {
+          "x_m": 64.38786194598094,
+          "y_m": 99.72571747803558,
+          "waypoint_type": "stop",
+          "expected_time_s": 10.606582682085419
+        },
+        {
+          "x_m": 62.260204513003146,
+          "y_m": 92.10550769880946,
+          "waypoint_type": "stop",
+          "expected_time_s": 11.42247365763045
+        },
+        {
+          "x_m": 61.99424733388092,
+          "y_m": 91.1529814764062,
+          "waypoint_type": "stop",
+          "expected_time_s": 12.238364633175483
+        },
+        {
+          "x_m": 57.944863747392894,
+          "y_m": 76.65010524862582,
+          "waypoint_type": "dump",
+          "expected_time_s": 42.23836463317548
+        },
+        {
+          "x_m": 88.32400806698112,
+          "y_m": 185.45307749432953,
+          "waypoint_type": "exit",
+          "expected_time_s": 112.23836463317548
+        }
+      ],
+      "estimated_pile_radius_m": 6.7635870015363215,
+      "required_spacing_m": 4,
+      "achieved_spacing_m": 4.00971449528382,
+      "confidence_used": 0.6101178824901581,
+      "turning_radius_required_m": 15.5,
+      "turning_radius_truck_capability_m": 15.5,
+      "turning_feasibility_check": true,
+      "polygon_isolation_check": true,
+      "polygon_connectivity_loss_pct": 0,
+      "route_distance_m": 97.90691706540386,
+      "travel_time_s": 12.238364633175483,
+      "alignment_time_s": 30,
+      "dump_time_s": 45,
+      "exit_time_s": 25,
+      "total_time_s": 112.23836463317548,
+      "time_slot_start_s": 0,
+      "time_slot_end_s": 112.23836463317548,
+      "collision_status": "SAFE",
+      "deadlock_status": "CLEAR",
+      "boundary_status": "SAFE",
+      "rerouting_required": false,
+      "candidate_score": 1512.0392478318174
+    },
+    {
+      "truck_id": "CAT_793F_2",
+      "truck_code": "CAT_793F",
+      "queue_position": 1,
+      "dump_point": {
+        "x_m": 55.79289532701489,
+        "y_m": 93.08647805776998
+      },
+      "stop_point": {
+        "x_m": 60.461609329829855,
+        "y_m": 106.3425028248562
+      },
+      "route_waypoints": [
+        {
+          "x_m": 88.32400806698112,
+          "y_m": 185.45307749432953,
+          "waypoint_type": "entry",
+          "expected_time_s": 112.73836463317548
+        },
+        {
+          "x_m": 88.04256969589879,
+          "y_m": 184.65398078049648,
+          "waypoint_type": "stop",
+          "expected_time_s": 113.43731207039419
+        },
+        {
+          "x_m": 86.07250109832243,
+          "y_m": 179.06030378366503,
+          "waypoint_type": "stop",
+          "expected_time_s": 114.1362595076129
+        },
+        {
+          "x_m": 84.10243250074608,
+          "y_m": 173.4666267868336,
+          "waypoint_type": "stop",
+          "expected_time_s": 114.83520694483161
+        },
+        {
+          "x_m": 81.85092553208739,
+          "y_m": 167.07385307616906,
+          "waypoint_type": "stop",
+          "expected_time_s": 115.53415438205033
+        },
+        {
+          "x_m": 79.88085693451104,
+          "y_m": 161.4801760793376,
+          "waypoint_type": "stop",
+          "expected_time_s": 116.23310181926904
+        },
+        {
+          "x_m": 77.62934996585236,
+          "y_m": 155.0874023686731,
+          "waypoint_type": "stop",
+          "expected_time_s": 116.93204925648776
+        },
+        {
+          "x_m": 75.659281368276,
+          "y_m": 149.49372537184166,
+          "waypoint_type": "stop",
+          "expected_time_s": 117.63099669370646
+        },
+        {
+          "x_m": 73.40777439961731,
+          "y_m": 143.10095166117713,
+          "waypoint_type": "stop",
+          "expected_time_s": 118.32994413092517
+        },
+        {
+          "x_m": 71.43770580204097,
+          "y_m": 137.5072746643457,
+          "waypoint_type": "stop",
+          "expected_time_s": 119.02889156814389
+        },
+        {
+          "x_m": 69.18619883338226,
+          "y_m": 131.11450095368116,
+          "waypoint_type": "stop",
+          "expected_time_s": 119.7278390053626
+        },
+        {
+          "x_m": 67.21613023580592,
+          "y_m": 125.52082395684972,
+          "waypoint_type": "stop",
+          "expected_time_s": 120.42678644258132
+        },
+        {
+          "x_m": 64.96462326714723,
+          "y_m": 119.12805024618521,
+          "waypoint_type": "stop",
+          "expected_time_s": 121.12573387980002
+        },
+        {
+          "x_m": 62.994554669570874,
+          "y_m": 113.53437324935376,
+          "waypoint_type": "stop",
+          "expected_time_s": 121.82468131701874
+        },
+        {
+          "x_m": 60.743047700912186,
+          "y_m": 107.14159953868926,
+          "waypoint_type": "stop",
+          "expected_time_s": 122.52362875423745
+        },
+        {
+          "x_m": 60.461609329829855,
+          "y_m": 106.3425028248562,
+          "waypoint_type": "stop",
+          "expected_time_s": 123.22257619145617
+        },
+        {
+          "x_m": 55.79289532701489,
+          "y_m": 93.08647805776998,
+          "waypoint_type": "dump",
+          "expected_time_s": 153.22257619145617
+        },
+        {
+          "x_m": 88.32400806698112,
+          "y_m": 185.45307749432953,
+          "waypoint_type": "exit",
+          "expected_time_s": 223.22257619145617
+        }
+      ],
+      "estimated_pile_radius_m": 5.782148251163557,
+      "required_spacing_m": 4,
+      "achieved_spacing_m": 4.030914565748893,
+      "confidence_used": 0.6101178824901581,
+      "turning_radius_required_m": 14.5,
+      "turning_radius_truck_capability_m": 14.5,
+      "turning_feasibility_check": true,
+      "polygon_isolation_check": true,
+      "polygon_connectivity_loss_pct": 0,
+      "route_distance_m": 83.87369246624547,
+      "travel_time_s": 10.484211558280684,
+      "alignment_time_s": 30,
+      "dump_time_s": 45,
+      "exit_time_s": 25,
+      "total_time_s": 110.48421155828069,
+      "time_slot_start_s": 112.73836463317548,
+      "time_slot_end_s": 223.22257619145617,
+      "collision_status": "SAFE",
+      "deadlock_status": "CLEAR",
+      "boundary_status": "SAFE",
+      "rerouting_required": false,
+      "candidate_score": 1471.9645250798972
+    },
+    {
+      "truck_id": "CAT_789D_3",
+      "truck_code": "CAT_789D",
+      "queue_position": 2,
+      "dump_point": {
+        "x_m": 59.47603082362812,
+        "y_m": 107.93592428202173
+      },
+      "stop_point": {
+        "x_m": 63.85869574343126,
+        "y_m": 119.71254574843202
+      },
+      "route_waypoints": [
+        {
+          "x_m": 88.32400806698112,
+          "y_m": 185.45307749432953,
+          "waypoint_type": "entry",
+          "expected_time_s": 223.72257619145617
+        },
+        {
+          "x_m": 88.07688370007658,
+          "y_m": 184.78903171911844,
+          "waypoint_type": "stop",
+          "expected_time_s": 224.30712070913415
+        },
+        {
+          "x_m": 86.34701313174477,
+          "y_m": 180.14071129264084,
+          "waypoint_type": "stop",
+          "expected_time_s": 224.8916652268121
+        },
+        {
+          "x_m": 84.61714256341295,
+          "y_m": 175.49239086616325,
+          "waypoint_type": "stop",
+          "expected_time_s": 225.4762097444901
+        },
+        {
+          "x_m": 82.6401476281766,
+          "y_m": 170.18002466447456,
+          "waypoint_type": "stop",
+          "expected_time_s": 226.06075426216808
+        },
+        {
+          "x_m": 80.9102770598448,
+          "y_m": 165.53170423799696,
+          "waypoint_type": "stop",
+          "expected_time_s": 226.64529877984603
+        },
+        {
+          "x_m": 78.93328212460845,
+          "y_m": 160.21933803630827,
+          "waypoint_type": "stop",
+          "expected_time_s": 227.229843297524
+        },
+        {
+          "x_m": 77.20341155627663,
+          "y_m": 155.57101760983068,
+          "waypoint_type": "stop",
+          "expected_time_s": 227.814387815202
+        },
+        {
+          "x_m": 75.22641662104029,
+          "y_m": 150.258651408142,
+          "waypoint_type": "stop",
+          "expected_time_s": 228.39893233287995
+        },
+        {
+          "x_m": 73.49654605270848,
+          "y_m": 145.6103309816644,
+          "waypoint_type": "stop",
+          "expected_time_s": 228.98347685055793
+        },
+        {
+          "x_m": 71.51955111747213,
+          "y_m": 140.29796477997567,
+          "waypoint_type": "stop",
+          "expected_time_s": 229.56802136823592
+        },
+        {
+          "x_m": 69.78968054914031,
+          "y_m": 135.64964435349808,
+          "waypoint_type": "stop",
+          "expected_time_s": 230.15256588591387
+        },
+        {
+          "x_m": 67.81268561390397,
+          "y_m": 130.3372781518094,
+          "waypoint_type": "stop",
+          "expected_time_s": 230.73711040359186
+        },
+        {
+          "x_m": 66.08281504557216,
+          "y_m": 125.68895772533179,
+          "waypoint_type": "stop",
+          "expected_time_s": 231.32165492126984
+        },
+        {
+          "x_m": 64.1058201103358,
+          "y_m": 120.3765915236431,
+          "waypoint_type": "stop",
+          "expected_time_s": 231.9061994389478
+        },
+        {
+          "x_m": 63.85869574343126,
+          "y_m": 119.71254574843202,
+          "waypoint_type": "stop",
+          "expected_time_s": 232.49074395662578
+        },
+        {
+          "x_m": 59.47603082362812,
+          "y_m": 107.93592428202173,
+          "waypoint_type": "dump",
+          "expected_time_s": 262.4907439566258
+        },
+        {
+          "x_m": 88.32400806698112,
+          "y_m": 185.45307749432953,
+          "waypoint_type": "exit",
+          "expected_time_s": 332.4907439566258
+        }
+      ],
+      "estimated_pile_radius_m": 5.498189991496237,
+      "required_spacing_m": 4,
+      "achieved_spacing_m": 4.019058485752636,
+      "confidence_used": 0.6101178824901581,
+      "turning_radius_required_m": 13.5,
+      "turning_radius_truck_capability_m": 13.5,
+      "turning_feasibility_check": true,
+      "polygon_isolation_check": true,
+      "polygon_connectivity_loss_pct": 0,
+      "route_distance_m": 70.14534212135683,
+      "travel_time_s": 8.768167765169604,
+      "alignment_time_s": 30,
+      "dump_time_s": 45,
+      "exit_time_s": 25,
+      "total_time_s": 108.76816776516961,
+      "time_slot_start_s": 223.72257619145617,
+      "time_slot_end_s": 332.4907439566258,
+      "collision_status": "SAFE",
+      "deadlock_status": "CLEAR",
+      "boundary_status": "SAFE",
+      "rerouting_required": false,
+      "candidate_score": 1498.1858770043118
+    },
+    {
+      "truck_id": "CAT_785D_4",
+      "truck_code": "CAT_785D",
+      "queue_position": 3,
+      "dump_point": {
+        "x_m": 81.76289860764676,
+        "y_m": 113.93934624335925
+      },
+      "stop_point": {
+        "x_m": 82.77410465580445,
+        "y_m": 124.96112815623725
+      },
+      "route_waypoints": [
+        {
+          "x_m": 88.32400806698112,
+          "y_m": 185.45307749432953,
+          "waypoint_type": "entry",
+          "expected_time_s": 332.9907439566258
+        },
+        {
+          "x_m": 88.26794843656519,
+          "y_m": 184.84204770303566,
+          "waypoint_type": "stop",
+          "expected_time_s": 333.4969606813618
+        },
+        {
+          "x_m": 87.87553102365372,
+          "y_m": 180.56483916397863,
+          "waypoint_type": "stop",
+          "expected_time_s": 334.0031774060979
+        },
+        {
+          "x_m": 87.48311361074224,
+          "y_m": 176.2876306249216,
+          "waypoint_type": "stop",
+          "expected_time_s": 334.5093941308339
+        },
+        {
+          "x_m": 87.03463656741482,
+          "y_m": 171.39939229457073,
+          "waypoint_type": "stop",
+          "expected_time_s": 335.01561085556995
+        },
+        {
+          "x_m": 86.64221915450334,
+          "y_m": 167.12218375551367,
+          "waypoint_type": "stop",
+          "expected_time_s": 335.52182758030597
+        },
+        {
+          "x_m": 86.19374211117594,
+          "y_m": 162.2339454251628,
+          "waypoint_type": "stop",
+          "expected_time_s": 336.02804430504204
+        },
+        {
+          "x_m": 85.80132469826445,
+          "y_m": 157.95673688610577,
+          "waypoint_type": "stop",
+          "expected_time_s": 336.53426102977807
+        },
+        {
+          "x_m": 85.35284765493705,
+          "y_m": 153.06849855575487,
+          "waypoint_type": "stop",
+          "expected_time_s": 337.0404777545141
+        },
+        {
+          "x_m": 84.96043024202557,
+          "y_m": 148.79129001669784,
+          "waypoint_type": "stop",
+          "expected_time_s": 337.5466944792501
+        },
+        {
+          "x_m": 84.51195319869815,
+          "y_m": 143.90305168634694,
+          "waypoint_type": "stop",
+          "expected_time_s": 338.0529112039862
+        },
+        {
+          "x_m": 84.11953578578667,
+          "y_m": 139.6258431472899,
+          "waypoint_type": "stop",
+          "expected_time_s": 338.5591279287222
+        },
+        {
+          "x_m": 83.67105874245927,
+          "y_m": 134.73760481693904,
+          "waypoint_type": "stop",
+          "expected_time_s": 339.0653446534582
+        },
+        {
+          "x_m": 83.27864132954778,
+          "y_m": 130.460396277882,
+          "waypoint_type": "stop",
+          "expected_time_s": 339.5715613781943
+        },
+        {
+          "x_m": 82.83016428622038,
+          "y_m": 125.57215794753111,
+          "waypoint_type": "stop",
+          "expected_time_s": 340.0777781029303
+        },
+        {
+          "x_m": 82.77410465580445,
+          "y_m": 124.96112815623725,
+          "waypoint_type": "stop",
+          "expected_time_s": 340.58399482766634
+        },
+        {
+          "x_m": 81.76289860764676,
+          "y_m": 113.93934624335925,
+          "waypoint_type": "dump",
+          "expected_time_s": 370.58399482766634
+        },
+        {
+          "x_m": 88.32400806698112,
+          "y_m": 185.45307749432953,
+          "waypoint_type": "exit",
+          "expected_time_s": 440.58399482766634
+        }
+      ],
+      "estimated_pile_radius_m": 4.946571837807848,
+      "required_spacing_m": 4,
+      "achieved_spacing_m": 4.021515153067732,
+      "confidence_used": 0.6101178824901581,
+      "turning_radius_required_m": 12,
+      "turning_radius_truck_capability_m": 12,
+      "turning_feasibility_check": true,
+      "polygon_isolation_check": true,
+      "polygon_connectivity_loss_pct": 0,
+      "route_distance_m": 60.74600696832437,
+      "travel_time_s": 7.593250871040547,
+      "alignment_time_s": 30,
+      "dump_time_s": 45,
+      "exit_time_s": 25,
+      "total_time_s": 107.59325087104054,
+      "time_slot_start_s": 332.9907439566258,
+      "time_slot_end_s": 440.58399482766634,
+      "collision_status": "SAFE",
+      "deadlock_status": "CLEAR",
+      "boundary_status": "SAFE",
+      "rerouting_required": false,
+      "candidate_score": 1487.4169386608505
+    },
+    {
+      "truck_id": "CAT_777G_5",
+      "truck_code": "CAT_777G",
+      "queue_position": 4,
+      "dump_point": {
+        "x_m": 115.19044170583435,
+        "y_m": 70.80060577864076
+      },
+      "stop_point": {
+        "x_m": 112.90646332695239,
+        "y_m": 80.547480633862
+      },
+      "route_waypoints": [
+        {
+          "x_m": 88.32400806698112,
+          "y_m": 185.45307749432953,
+          "waypoint_type": "entry",
+          "expected_time_s": 441.08399482766634
+        },
+        {
+          "x_m": 88.57231569586972,
+          "y_m": 184.39342500078945,
+          "waypoint_type": "stop",
+          "expected_time_s": 441.9818890214787
+        },
+        {
+          "x_m": 90.31046909808991,
+          "y_m": 176.9758575460089,
+          "waypoint_type": "stop",
+          "expected_time_s": 442.879783215291
+        },
+        {
+          "x_m": 92.0486225003101,
+          "y_m": 169.5582900912284,
+          "waypoint_type": "stop",
+          "expected_time_s": 443.7776774091034
+        },
+        {
+          "x_m": 94.03508353141889,
+          "y_m": 161.08107014290778,
+          "waypoint_type": "stop",
+          "expected_time_s": 444.6755716029157
+        },
+        {
+          "x_m": 95.77323693363908,
+          "y_m": 153.66350268812724,
+          "waypoint_type": "stop",
+          "expected_time_s": 445.57346579672804
+        },
+        {
+          "x_m": 97.75969796474787,
+          "y_m": 145.18628273980664,
+          "waypoint_type": "stop",
+          "expected_time_s": 446.47135999054035
+        },
+        {
+          "x_m": 99.49785136696806,
+          "y_m": 137.7687152850261,
+          "waypoint_type": "stop",
+          "expected_time_s": 447.3692541843527
+        },
+        {
+          "x_m": 101.48431239807685,
+          "y_m": 129.2914953367055,
+          "waypoint_type": "stop",
+          "expected_time_s": 448.267148378165
+        },
+        {
+          "x_m": 103.22246580029704,
+          "y_m": 121.87392788192497,
+          "waypoint_type": "stop",
+          "expected_time_s": 449.1650425719774
+        },
+        {
+          "x_m": 105.20892683140583,
+          "y_m": 113.39670793360435,
+          "waypoint_type": "stop",
+          "expected_time_s": 450.0629367657897
+        },
+        {
+          "x_m": 106.94708023362602,
+          "y_m": 105.97914047882381,
+          "waypoint_type": "stop",
+          "expected_time_s": 450.96083095960205
+        },
+        {
+          "x_m": 108.93354126473481,
+          "y_m": 97.5019205305032,
+          "waypoint_type": "stop",
+          "expected_time_s": 451.85872515341435
+        },
+        {
+          "x_m": 110.671694666955,
+          "y_m": 90.08435307572267,
+          "waypoint_type": "stop",
+          "expected_time_s": 452.7566193472267
+        },
+        {
+          "x_m": 112.6581556980638,
+          "y_m": 81.60713312740207,
+          "waypoint_type": "stop",
+          "expected_time_s": 453.654513541039
+        },
+        {
+          "x_m": 112.90646332695239,
+          "y_m": 80.547480633862,
+          "waypoint_type": "stop",
+          "expected_time_s": 454.5524077348514
+        },
+        {
+          "x_m": 115.19044170583435,
+          "y_m": 70.80060577864076,
+          "waypoint_type": "dump",
+          "expected_time_s": 484.5524077348514
+        },
+        {
+          "x_m": 88.32400806698112,
+          "y_m": 185.45307749432953,
+          "waypoint_type": "exit",
+          "expected_time_s": 554.5524077348514
+        }
+      ],
+      "estimated_pile_radius_m": 4.400900392998833,
+      "required_spacing_m": 4,
+      "achieved_spacing_m": 4.111310058100495,
+      "confidence_used": 0.6101178824901581,
+      "turning_radius_required_m": 11,
+      "turning_radius_truck_capability_m": 11,
+      "turning_feasibility_check": true,
+      "polygon_isolation_check": true,
+      "polygon_connectivity_loss_pct": 0,
+      "route_distance_m": 107.7473032574803,
+      "travel_time_s": 13.468412907185037,
+      "alignment_time_s": 30,
+      "dump_time_s": 45,
+      "exit_time_s": 25,
+      "total_time_s": 113.46841290718504,
+      "time_slot_start_s": 441.08399482766634,
+      "time_slot_end_s": 554.5524077348514,
+      "collision_status": "SAFE",
+      "deadlock_status": "CLEAR",
+      "boundary_status": "SAFE",
+      "rerouting_required": false,
+      "candidate_score": 1302.7847172320276
+    }
+  ],
+  "rejected_trucks": [],
+  "metrics": {
+    "total_planned_trucks": 5,
+    "total_rejected_trucks": 0,
+    "success_rate_pct": 100,
+    "average_achieved_spacing_m": 4.038502551590715,
+    "minimum_achieved_spacing_m": 4.00971449528382,
+    "maximum_achieved_spacing_m": 4.111310058100495,
+    "average_completion_time_min": 9.24254012891419,
+    "total_route_distance_m": 420.41926187881086,
+    "benchmark_autonomous_spacing_m": 7.38,
+    "benchmark_staffed_spacing_m": 3.03,
+    "improvement_vs_autonomous_pct": 45.27774320337785,
+    "gap_closed_vs_autonomous_pct": 76.81603329676518,
+    "polygon_isolation_pass_rate_pct": 100,
+    "turning_feasibility_pass_rate_pct": 97.02646843122875
+  },
+  "system_status": "SAFE_WITH_TIME_SLOT_RESERVATION",
+  "notes": null,
+  "yard": {
+    "polygon": [
+      [
+        3.3249999999999997,
+        177.775
+      ],
+      [
+        4.275,
+        172.225
+      ],
+      [
+        4.68125,
+        165.20625
+      ],
+      [
+        4.54375,
+        156.71875000000003
+      ],
+      [
+        3.8625000000000003,
+        146.76250000000002
+      ],
+      [
+        2.6375,
+        135.3375
+      ],
+      [
+        3.1437500000000003,
+        124.83125
+      ],
+      [
+        5.38125,
+        115.24375
+      ],
+      [
+        9.350000000000001,
+        106.575
+      ],
+      [
+        15.05,
+        98.825
+      ],
+      [
+        18.543750000000003,
+        91
+      ],
+      [
+        19.83125,
+        83.10000000000001
+      ],
+      [
+        18.9125,
+        75.125
+      ],
+      [
+        15.7875,
+        67.07499999999999
+      ],
+      [
+        14.2875,
+        59.425
+      ],
+      [
+        14.4125,
+        52.175
+      ],
+      [
+        16.1625,
+        45.324999999999996
+      ],
+      [
+        19.5375,
+        38.875
+      ],
+      [
+        23.81875,
+        32.875
+      ],
+      [
+        29.00625,
+        27.324999999999996
+      ],
+      [
+        35.1,
+        22.224999999999998
+      ],
+      [
+        42.1,
+        17.575
+      ],
+      [
+        49.331250000000004,
+        14.26875
+      ],
+      [
+        56.79375,
+        12.306249999999999
+      ],
+      [
+        64.48750000000001,
+        11.687499999999998
+      ],
+      [
+        72.4125,
+        12.412500000000001
+      ],
+      [
+        80.41875,
+        12.5875
+      ],
+      [
+        88.50625,
+        12.2125
+      ],
+      [
+        96.675,
+        11.287500000000001
+      ],
+      [
+        104.925,
+        9.8125
+      ],
+      [
+        114.27499999999999,
+        10.0625
+      ],
+      [
+        124.725,
+        12.037499999999998
+      ],
+      [
+        136.27499999999998,
+        15.737499999999999
+      ],
+      [
+        148.925,
+        21.1625
+      ],
+      [
+        159.45625,
+        25.33125
+      ],
+      [
+        167.86875,
+        28.243750000000002
+      ],
+      [
+        174.1625,
+        29.900000000000002
+      ],
+      [
+        178.3375,
+        30.299999999999997
+      ],
+      [
+        181.61874999999998,
+        31.574999999999996
+      ],
+      [
+        184.00624999999997,
+        33.724999999999994
+      ],
+      [
+        185.49999999999997,
+        36.75
+      ],
+      [
+        186.10000000000002,
+        40.650000000000006
+      ],
+      [
+        185.84375,
+        44.69375
+      ],
+      [
+        184.73125000000002,
+        48.88125
+      ],
+      [
+        182.76250000000002,
+        53.212500000000006
+      ],
+      [
+        179.9375,
+        57.6875
+      ],
+      [
+        176.74999999999997,
+        64.975
+      ],
+      [
+        173.2,
+        75.075
+      ],
+      [
+        169.2875,
+        87.9875
+      ],
+      [
+        165.0125,
+        103.71249999999999
+      ],
+      [
+        162.23125,
+        116.05624999999999
+      ],
+      [
+        160.94375,
+        125.01875
+      ],
+      [
+        161.15,
+        130.6
+      ],
+      [
+        162.85,
+        132.79999999999998
+      ],
+      [
+        165.4,
+        134.21249999999998
+      ],
+      [
+        168.8,
+        134.83749999999998
+      ],
+      [
+        173.05,
+        134.67499999999998
+      ],
+      [
+        178.15,
+        133.725
+      ],
+      [
+        181.93125,
+        136.125
+      ],
+      [
+        184.39375000000004,
+        141.875
+      ],
+      [
+        185.53750000000002,
+        150.975
+      ],
+      [
+        185.36249999999998,
+        163.42499999999998
+      ],
+      [
+        181.95624999999998,
+        172.28749999999997
+      ],
+      [
+        175.31875,
+        177.56249999999997
+      ],
+      [
+        165.45,
+        179.24999999999997
+      ],
+      [
+        152.35,
+        177.35000000000002
+      ],
+      [
+        140.92499999999998,
+        176.125
+      ],
+      [
+        131.17499999999998,
+        175.57500000000002
+      ],
+      [
+        123.1,
+        175.70000000000002
+      ],
+      [
+        116.69999999999999,
+        176.5
+      ],
+      [
+        110.71874999999999,
+        177.71874999999997
+      ],
+      [
+        105.15624999999999,
+        179.35625
+      ],
+      [
+        100.01249999999999,
+        181.4125
+      ],
+      [
+        95.28750000000001,
+        183.8875
+      ],
+      [
+        70.40625000000001,
+        183.98125
+      ],
+      [
+        25.368750000000002,
+        181.69375
+      ],
+      [
+        3.3249999999999997,
+        177.775
+      ]
+    ]
+  }
+}

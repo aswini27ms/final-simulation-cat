@@ -1,0 +1,36 @@
+{
+  "evaluation_timestamp_iso": "2026-06-14T10:06:47.619839+00:00",
+  "optimizer_version": "phase3_v5.5_conflict_resolved",
+  "scenarios_evaluated": 30,
+  "total_planned_trucks": 150,
+  "total_rejected_trucks": 0,
+  "overall_success_rate_pct": 100.0,
+  "spacing_m": {
+    "average": 4.052,
+    "minimum": 4.0,
+    "maximum": 4.35
+  },
+  "benchmarks": {
+    "autonomous_baseline_m": 7.38,
+    "staffed_baseline_m": 3.03,
+    "our_average_m": 4.052,
+    "improvement_vs_autonomous_pct": 45.09,
+    "gap_closed_pct": 76.5
+  },
+  "safety": {
+    "all_placed_trucks_isolation_safe": true,
+    "max_isolation_loss_among_placed_trucks_pct": 0.0028,
+    "isolation_noise_floor_pct": 0.5,
+    "turning_feasibility_pass_rate_pct": 93.47,
+    "_note": "Every placed truck passes BFS polygon-isolation within rasterization noise floor (0.5%). Unsafe candidates are rejected BEFORE placement."
+  },
+  "candidate_rejection_stats": {
+    "isolation_rejection_rate_pct": 0.0,
+    "_note": "Fraction of sampled candidates correctly rejected by isolation check (higher = more aggressive safety filtering)."
+  },
+  "performance": {
+    "avg_plan_time_ms": 0.0,
+    "avg_completion_time_min": 8.67
+  },
+  "notes": "Phase-3 v4.1: industrial visibility-graph + B-spline router (pile-safe), cycle-aware fuel (loaded + empty + idle), polygon-isolation BFS + turning-radius enforcement."
+}

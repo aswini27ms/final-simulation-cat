@@ -1,5 +1,6 @@
 import { useCallback, useRef } from 'react';
 import { formatTime } from '../data/pathing';
+import { truckDisplayName } from '../data/truckNames';
 
 const SPEEDS = [1, 2, 4, 8];
 
@@ -83,7 +84,7 @@ export default function Timeline({
                 style={{
                   left: `${(tr.time_slot_start_s / duration) * 100}%`,
                 }}
-                title={`${tr.truck_id} starts at ${formatTime(tr.time_slot_start_s)}`}
+                title={`${truckDisplayName(i)} starts at ${formatTime(tr.time_slot_start_s)}`}
               />
             ))}
             <div className="scrub-thumb" style={{ left: `${(t / duration) * 100}%` }} />

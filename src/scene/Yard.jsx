@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { Line } from '@react-three/drei';
 
 /* ── Ground plane (large tan surface with subtle noise) ──────── */
-export function Ground({ size = 400 }) {
+export function Ground({ size = 400, center = [0, 0] }) {
   // Procedurally-shaded ground material: solid base, very subtle pixel noise,
   // a few faint stains. No gradient (avoids visible tile seams when repeated).
   const tex = useMemo(() => {
@@ -73,7 +73,7 @@ export function Ground({ size = 400 }) {
   }, []);
 
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[size/2 - 100, 0, size/2 - 100]}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[center[0], 0, center[1]]}>
       <planeGeometry args={[size, size, 1, 1]} />
       <meshStandardMaterial map={tex} roughness={1} metalness={0} color="#B59563" />
     </mesh>
@@ -83,18 +83,28 @@ export function Ground({ size = 400 }) {
 /* ── Polygon yard boundary: cones + low wire fence ──────────── */
 export function YardBoundary({ polygon }) {
   // polygon: array of [x, y] in plan coordinates (we map y -> z)
-  const points3D = useMemo(() => {
-    const pts = polygon.map(([x, y]) => new THREE.Vector3(x, 0.05, y));
-    pts.push(pts[0].clone()); // close
-    return pts;
+  // Accept either closed (last === first) or open polygons. Normalize to
+  // an open polygon for cone/edge iteration, but provide a closed points
+  // array to the Line component.
+  const { openPoly, closedPoints3D } = useMemo(() => {
+    let poly = Array.isArray(polygon) ? polygon.slice() : [];
+    if (poly.length > 1) {
+      const first = poly[0];
+      const last = poly[poly.length - 1];
+      if (first[0] === last[0] && first[1] === last[1]) poly = poly.slice(0, -1);
+    }
+    const pts3 = poly.map(([x, y]) => new THREE.Vector3(x, 0.05, y));
+    const closed = pts3.length ? pts3.concat([pts3[0].clone()]) : pts3;
+    return { openPoly: poly, closedPoints3D: closed };
   }, [polygon]);
 
   // Generate cones evenly spaced along each edge
   const cones = useMemo(() => {
     const out = [];
-    for (let i = 0; i < polygon.length; i++) {
-      const [x1, y1] = polygon[i];
-      const [x2, y2] = polygon[(i + 1) % polygon.length];
+    const poly = openPoly;
+    for (let i = 0; i < poly.length; i++) {
+      const [x1, y1] = poly[i];
+      const [x2, y2] = poly[(i + 1) % poly.length];
       const segLen = Math.hypot(x2 - x1, y2 - y1);
       const n = Math.max(2, Math.round(segLen / 9));
       for (let k = 0; k <= n; k++) {
@@ -105,12 +115,12 @@ export function YardBoundary({ polygon }) {
       }
     }
     return out;
-  }, [polygon]);
+  }, [openPoly]);
 
   return (
     <group>
       {/* Boundary line */}
-      <Line points={points3D} color="#FFCD11" lineWidth={2} dashed={false} />
+      <Line points={closedPoints3D} color="#FFCD11" lineWidth={2} dashed={false} />
 
       {/* Safety cones */}
       {cones.map(([x, z, key]) => (

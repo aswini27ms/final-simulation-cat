@@ -111,6 +111,7 @@ button:focus-visible,
   display: flex;
   align-items: center;
   gap: 14px;
+  flex: 0 0 auto;
   font-family: var(--display);
   font-weight: 700;
   font-size: 22px;
@@ -179,9 +180,10 @@ button:focus-visible,
 
 .topbar-meta {
   display: flex;
-  gap: 24px;
+  gap: clamp(10px, 1.5vw, 24px);
   margin-left: auto;
   align-items: center;
+  min-width: 0;
 }
 
 .meta-item {
@@ -995,6 +997,7 @@ button:focus-visible,
 .picker {
   position: relative;
   margin-left: 8px;
+  flex: 0 0 auto;
 }
 
 .picker-trigger {
@@ -1046,11 +1049,12 @@ button:focus-visible,
 }
 
 .picker-pop {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  width: 640px;
-  max-height: 70vh;
+  position: fixed;
+  top: 66px;
+  right: 16px;
+  left: auto;
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 82px);
   background: linear-gradient(180deg, #14161A 0%, #0F1115 100%);
   border: 1px solid var(--rule);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7),
@@ -1094,11 +1098,17 @@ button:focus-visible,
 .picker-grid {
   padding: 12px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1px;
   background: var(--rule);
 }
+
+.picker-grid::-webkit-scrollbar { width: 8px; }
+.picker-grid::-webkit-scrollbar-track { background: #0F1115; }
+.picker-grid::-webkit-scrollbar-thumb { background: var(--steel-light); }
+.picker-grid::-webkit-scrollbar-thumb:hover { background: var(--bone-dim); }
 
 .picker-group {
   background: var(--ink-soft);
@@ -1169,9 +1179,22 @@ button:focus-visible,
 }
 
 @media (max-width: 900px) {
-  .picker-pop { width: 92vw; max-width: 500px; }
+  .picker-pop {
+    top: 64px;
+    right: 10px;
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 74px);
+  }
   .picker-grid { grid-template-columns: 1fr; }
   .picker-trigger { min-width: 140px; }
+}
+
+@media (max-width: 1280px) {
+  .topbar-meta .meta-item,
+  .topbar-meta .status-pill,
+  .topbar-about-btn {
+    display: none;
+  }
 }
 
 /* ── About overlay ───────────────────────────────────────────── */
@@ -1265,6 +1288,18 @@ button:focus-visible,
   margin: 0;
 }
 
+.about-lede-2 {
+  margin-top: 12px;
+}
+
+.about-brief {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--bone-dim);
+  max-width: 760px;
+}
+
 .about-section {
   padding: 32px 56px;
   border-bottom: 1px solid var(--rule-soft);
@@ -1305,6 +1340,61 @@ button:focus-visible,
   color: var(--cat-yellow);
   font-family: var(--mono);
   font-weight: 700;
+}
+
+.about-effect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.about-effect-card {
+  position: relative;
+  padding: 18px 18px 18px 20px;
+  border: 1px solid var(--rule);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,205,17,0.04) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+  transition: transform .16s ease, border-color .16s ease;
+}
+
+.about-effect-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 205, 17, 0.45);
+}
+
+.about-effect-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-left: 2px solid var(--cat-yellow);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.about-effect-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cat-yellow);
+}
+
+.about-effect-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--bone);
+  text-transform: uppercase;
+}
+
+.about-effect-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--bone-dim);
 }
 
 /* big stat tiles */
@@ -1498,5 +1588,6 @@ button:focus-visible,
   .about-title { font-size: 38px; }
   .about-kpi-grid { grid-template-columns: 1fr 1fr; }
   .about-section.two-col { grid-template-columns: 1fr; gap: 24px; }
+  .about-effect-grid { grid-template-columns: 1fr; }
   .about-legend-row { grid-template-columns: 14px 120px 1fr; }
 }

@@ -12,14 +12,75 @@ import {
 import { truckStateAt } from '../data/pathing';
 import { specFor } from '../data/truckSpecs';
 
-/* Centerpoint of the plan for camera framing */
-function planCentroid(plan) {
-  let cx = 0, cz = 0, n = 0;
-  for (const t of plan.trucks) {
-    cx += t.stop.x; cz += t.stop.y; n++;
-    cx += t.dump.x; cz += t.dump.y; n++;
+const YARD_COORD_OFFSETS = {
+  yard_092_orig: [25, 25],
+  yard_093_orig: [25, 25],
+  yard_095_aug_7: [0, -25],
+  yard_097_orig: [-25, -25],
+  yard_097_aug_2: [25, 25],
+  yard_097_aug_3: [25, 25],
+  yard_100_aug_1: [25, 25],
+};
+
+function correctedYard(plan) {
+  const [dx, dy] = YARD_COORD_OFFSETS[plan.scenario_id] || [0, 0];
+  if (dx === 0 && dy === 0) return plan.yard;
+
+  return {
+    ...plan.yard,
+    polygon: plan.yard.polygon.map(([x, y]) => [x + dx, y + dy]),
+    existing_piles: plan.yard.existing_piles.map(pile => ({
+      ...pile,
+      x: pile.x + dx,
+      y: pile.y + dy,
+    })),
+  };
+}
+
+function addPoint(bounds, x, y) {
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+  bounds.minX = Math.min(bounds.minX, x);
+  bounds.minY = Math.min(bounds.minY, y);
+  bounds.maxX = Math.max(bounds.maxX, x);
+  bounds.maxY = Math.max(bounds.maxY, y);
+}
+
+/* Bounds of every yard-layer and route-layer coordinate used by Three.js. */
+function planBounds(plan, yard) {
+  const bounds = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+
+  if (Array.isArray(yard?.polygon)) {
+    for (const [x, y] of yard.polygon) addPoint(bounds, x, y);
   }
-  return [cx / n, cz / n];
+  if (yard?.entry) addPoint(bounds, yard.entry.x, yard.entry.y);
+  for (const pile of yard?.existing_piles || []) {
+    addPoint(bounds, pile.x - pile.r, pile.y - pile.r);
+    addPoint(bounds, pile.x + pile.r, pile.y + pile.r);
+  }
+
+  for (const truck of plan.trucks || []) {
+    if (truck.stop) addPoint(bounds, truck.stop.x, truck.stop.y);
+    if (truck.dump) {
+      const r = truck.pile_radius_m || 0;
+      addPoint(bounds, truck.dump.x - r, truck.dump.y - r);
+      addPoint(bounds, truck.dump.x + r, truck.dump.y + r);
+    }
+    for (const wp of truck.waypoints || []) addPoint(bounds, wp.x, wp.y);
+  }
+
+  if (!Number.isFinite(bounds.minX)) {
+    return { center: [0, 0], width: 1, depth: 1, span: 1 };
+  }
+
+  const width = Math.max(1, bounds.maxX - bounds.minX);
+  const depth = Math.max(1, bounds.maxY - bounds.minY);
+  return {
+    ...bounds,
+    center: [(bounds.minX + bounds.maxX) / 2, (bounds.minY + bounds.maxY) / 2],
+    width,
+    depth,
+    span: Math.max(width, depth),
+  };
 }
 
 /* Set background color on the scene — Sky will paint over this, but it's a fallback. */
@@ -33,7 +94,13 @@ function SceneBackground() {
 }
 
 export default function Scene3D({ plan, simTime, selectedTruckId, onSelectTruck, simSpeed = 1 }) {
-  const [cx, cz] = useMemo(() => planCentroid(plan), [plan]);
+  const yard = useMemo(() => correctedYard(plan), [plan]);
+  const bounds = useMemo(() => planBounds(plan, yard), [plan, yard]);
+  const [cx, cz] = bounds.center;
+  const groundSize = Math.max(260, Math.ceil((bounds.span + 90) / 25) * 25);
+  const cameraDistance = Math.max(95, bounds.span * 0.72);
+  const cameraHeight = Math.max(70, bounds.span * 0.52);
+  const shadowExtent = Math.max(160, bounds.span * 0.75);
 
   // Per-frame compute all truck states. Doing this in the parent each
   // render means children can be pure; the truck component re-syncs via
@@ -48,7 +115,7 @@ export default function Scene3D({ plan, simTime, selectedTruckId, onSelectTruck,
   return (
     <Canvas
       shadows
-      camera={{ position: [cx + 90, 75, cz + 110], fov: 40, near: 0.1, far: 1500 }}
+      camera={{ position: [cameraDistance, cameraHeight, cameraDistance * 1.18], fov: 40, near: 0.1, far: 1500 }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       dpr={[1, 2]}
     >
@@ -64,10 +131,10 @@ export default function Scene3D({ plan, simTime, selectedTruckId, onSelectTruck,
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
         shadow-camera-far={500}
-        shadow-camera-left={-200}
-        shadow-camera-right={200}
-        shadow-camera-top={200}
-        shadow-camera-bottom={-200}
+        shadow-camera-left={-shadowExtent}
+        shadow-camera-right={shadowExtent}
+        shadow-camera-top={shadowExtent}
+        shadow-camera-bottom={-shadowExtent}
       />
       <directionalLight position={[-80, 60, -40]} intensity={0.45} color="#B5C7DC" />
       <hemisphereLight args={['#9EB8C8', '#5A4A30', 0.4]} />
@@ -82,15 +149,16 @@ export default function Scene3D({ plan, simTime, selectedTruckId, onSelectTruck,
       />
 
       <Suspense fallback={null}>
-        <Ground size={600} />
+        <group position={[-cx, 0, -cz]}>
+        <Ground size={groundSize} center={[cx, cz]} />
 
-        <YardBoundary polygon={plan.yard.polygon} />
+        <YardBoundary polygon={yard.polygon} />
 
-        {plan.yard.existing_piles.map(p => (
+        {yard.existing_piles.map(p => (
           <ExistingPile key={p.id} pile={p} />
         ))}
 
-        <EntryGate position={[plan.yard.entry.x, plan.yard.entry.y]} />
+        <EntryGate position={[yard.entry.x, yard.entry.y]} />
 
         {/* Truck-specific markers and path lines */}
         {plan.trucks.map(t => {
@@ -127,13 +195,14 @@ export default function Scene3D({ plan, simTime, selectedTruckId, onSelectTruck,
         {truckStates.filter(s => s.state.visible).map(({ truck, state, spec }) => (
           <DustTrail key={`dust-${truck.truck_id}`} truck={truck} state={state} spec={spec} />
         ))}
+        </group>
       </Suspense>
 
       <OrbitControls
-        target={[cx, 0, cz]}
+        target={[0, 0, 0]}
         maxPolarAngle={Math.PI * 0.49}
-        minDistance={30}
-        maxDistance={300}
+        minDistance={Math.max(25, bounds.span * 0.16)}
+        maxDistance={Math.max(300, bounds.span * 1.8)}
         enablePan
         enableDamping
         dampingFactor={0.08}

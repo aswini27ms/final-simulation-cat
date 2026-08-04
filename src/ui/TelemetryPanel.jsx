@@ -1,8 +1,11 @@
 import { truckStateAt, phaseLabel, fleetCounts, formatTime } from '../data/pathing';
 import { specFor } from '../data/truckSpecs';
+import { truckDisplayName } from '../data/truckNames';
 
 export default function TelemetryPanel({ plan, simTime, selectedId }) {
-  const truck = plan.trucks.find(t => t.truck_id === selectedId) || plan.trucks[0];
+  const truckIndex = plan.trucks.findIndex(t => t.truck_id === selectedId);
+  const truck = plan.trucks[truckIndex] || plan.trucks[0];
+  const displayName = truckDisplayName(truckIndex >= 0 ? truckIndex : 0);
   const spec = specFor(truck.truck_code);
   const state = truckStateAt(truck, simTime);
   const counts = fleetCounts(plan.trucks, simTime);
@@ -14,7 +17,7 @@ export default function TelemetryPanel({ plan, simTime, selectedId }) {
     <aside className="side">
       <div className="side-head">
         <p className="eyebrow">Telemetry</p>
-        <h2 className="rail-title">{truck.truck_id.replace('_', ' ')}</h2>
+        <h2 className="rail-title">{displayName}</h2>
       </div>
       <div className="side-body">
 

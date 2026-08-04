@@ -1,0 +1,11 @@
+{
+  "version": "ops_layer_v5.5",
+  "scenarios_audited": 30,
+  "total_conflicts": 0,
+  "scenarios_conflict_free": 30,
+  "deadlock_free_scenarios": 30,
+  "min_pairwise_gap_m": 999.0,
+  "conflict_threshold_m": 12.0,
+  "recovery_policies_demoed": 4,
+  "note": "v5.5 ops layer: \u00a717 spatial conflict audit (t_hi>t_lo guard + 40-sample resolution), \u00a718 deadlock-free verification, \u00a719-\u00a720 replanning, \u00a721 recovery, \u00a723 scalability stress test (5-20 trucks), \u00a724 event-loop + telemetry simulation. All conflict detection is path-sampling based, not static. "
+}

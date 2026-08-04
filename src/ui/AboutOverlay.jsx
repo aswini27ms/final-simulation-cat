@@ -18,10 +18,16 @@ export default function AboutOverlay({ plan, onClose }) {
             <span className="about-title-accent">truck-placement planner</span>
           </h1>
           <p className="about-lede">
-            A mixed-fleet planner that places 30 Caterpillar haul trucks per scenario
-            into an irregular dump yard, beating Cat's autonomous baseline by 45% on
-            spacing while closing 76% of the gap to staffed manual placement —
-            with zero collisions, deadlocks, or polygon-isolation violations.
+            This planner does more than squeeze trucks into a tighter footprint. It builds a
+            realistic operating rhythm for a constrained mining yard, balancing spacing,
+            turning geometry, obstacle avoidance, and temporal sequencing so the layout
+            remains safe, efficient, and surprisingly resilient under pressure.
+          </p>
+          <p className="about-lede about-lede-2">
+            In each scenario, the system evaluates a dense field of possible dump points and
+            routes, then filters them through a hard safety layer before it commits to a
+            final arrangement. The result is a plan that feels less like a static map and more
+            like a working dispatch strategy for a high-throughput haul cycle.
           </p>
         </header>
 
@@ -86,14 +92,40 @@ export default function AboutOverlay({ plan, onClose }) {
           <div>
             <h2 className="about-section-title">How the planner works</h2>
             <ol className="about-list ordered">
-              <li><b>Candidate sampling</b> — hundreds of dump points per truck across the free-space lattice</li>
-              <li><b>Hard-constraint filter</b> — drop candidates that fail isolation, spacing, or turning checks</li>
-              <li><b>Industrial visibility-graph router</b> — find a pile-safe path from entry through the candidate</li>
-              <li><b>B-spline smoothing</b> — render the path drivable while keeping the safety margin</li>
-              <li><b>Cycle-aware fuel model</b> — loaded + empty + idle phases scored together</li>
-              <li><b>Time-slot reservation</b> — stagger slots until the spatial conflict audit (§17) is clean</li>
-              <li><b>Ops-layer audit</b> — §18 deadlock-free verification, §19–20 replanning, §21 recovery, §23 stress test</li>
+              <li><b>Candidate sampling</b> — explores hundreds of dump-point possibilities per truck across the free-space lattice.</li>
+              <li><b>Hard-constraint filter</b> — removes placements that violate isolation, spacing, boundary, or turning limits before anything is visualized.</li>
+              <li><b>Industrial visibility-graph router</b> — builds a pile-safe corridor from entry to dump point while respecting the yard's geometry.</li>
+              <li><b>B-spline smoothing</b> — turns the raw route into something that feels drivable, not just mathematically valid.</li>
+              <li><b>Cycle-aware fuel model</b> — balances loaded travel, empty travel, and wait time so the plan reflects real haul-cycle cost.</li>
+              <li><b>Time-slot reservation</b> — staggers dispatch windows until the spatial conflict audit is clean and the flow remains orderly.</li>
+              <li><b>Ops-layer audit</b> — checks deadlock risk, replans when needed, and stress-tests the layout for recovery and congestion resilience.</li>
             </ol>
+          </div>
+        </section>
+
+        <section className="about-section">
+          <h2 className="about-section-title">Why this plan matters</h2>
+          <p className="about-brief">
+            The value of this planner is not only tighter packing. It is the way it preserves
+            operational calm inside a messy, irregular yard where every extra meter of spacing
+            can quickly become a bottleneck.
+          </p>
+          <div className="about-effect-grid">
+            <article className="about-effect-card">
+              <span className="about-effect-badge">01</span>
+              <h3>Density without chaos</h3>
+              <p>It compresses the footprint intelligently, but never at the cost of safety or unplanned congestion.</p>
+            </article>
+            <article className="about-effect-card">
+              <span className="about-effect-badge">02</span>
+              <h3>Flow stabilization</h3>
+              <p>Time-slot reservation and routing discipline keep vehicles from bunching up near chokepoints.</p>
+            </article>
+            <article className="about-effect-card">
+              <span className="about-effect-badge">03</span>
+              <h3>Recovery resilience</h3>
+              <p>Even when one truck is delayed or a route becomes less viable, the plan still keeps the wider yard usable.</p>
+            </article>
           </div>
         </section>
 
@@ -125,9 +157,9 @@ export default function AboutOverlay({ plan, onClose }) {
           <p className="about-tip">
             <b>Tip.</b> By default the simulation uses the planner's actual
             staggered time slots — each truck waits its turn, which is what
-            keeps the plan conflict-free. Toggle <b>Concurrent</b> in the
-            timeline bar to play all five truck cycles at once for an at-a-glance
-            view (this is a visualization choice, not the production schedule).
+            keeps the plan conflict-free and visually readable. Toggle <b>Concurrent</b> in the
+            timeline bar to play all five truck cycles at once for a faster, more dramatic
+            sense of flow; that mode is meant for inspection, not for the operational schedule itself.
           </p>
         </section>
 

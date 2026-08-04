@@ -1,0 +1,5 @@
+failure_kind,recovery_policy,n_affected,remediation,summary
+truck_breakdown,defer_truck,1,remove_truck_from_queue,Defer CAT_793F_2; reschedule downstream trucks to fill the time slot.
+path_blocked,reroute_to_new_dump,2,add_obstacle_and_replan,"Add 6.0m obstruction at (60, 140) and replan 2 affected trucks."
+perception_drop,widen_safety_margin,5,increase_perception_error_then_replan,Perception confidence dropped to 0.50. Replan with wider spacing margins.
+weather_degrade,widen_safety_margin,5,increase_safety_margin_then_replan,Add 3.0m extra clearance for adverse weather; replan all pending routes.

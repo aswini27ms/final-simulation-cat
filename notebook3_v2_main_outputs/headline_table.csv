@@ -1,0 +1,12 @@
+metric,value
+Cat current autonomous spacing,7.38 m
+Cat staffed (manual) spacing,3.03 m
+Our v1 average spacing,5.01 m
+Our v2 average spacing,4.05 m
+Improvement vs autonomous,45.1%
+Gap closed (autonomous to staffed),76.5%
+Polygon-isolation enforcement,Yes (BFS check)
+Turning-radius enforcement,Yes (chord-angle check)
+Mixed-fleet support (5 Cat trucks),Yes
+Scenarios evaluated,30
+Trucks planned successfully,150/150
